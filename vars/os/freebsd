@@ -29,7 +29,6 @@ site_cacert_path=/usr/local/share/certs/trusted/ca.crt
 system_cadir_path=/etc/ssl/certs
 ssh_host_key_dir=/var/db/ssh
 xdg_override_dir=/usr/local/share-override
-drm_kmod_version=66
 
 # For 10 Gbit ethernet, bump up the TCP buffers.
 if ifconfig | grep -q '10Gbase-T'; then

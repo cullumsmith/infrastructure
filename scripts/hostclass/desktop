@@ -139,7 +139,8 @@ install_directory -m 0755 \
 # Create xdg application overrides.
 install_template -m 0644 \
   "${xdg_override_dir}/applications/signal-desktop.desktop" \
-  "${xdg_override_dir}/applications/chromium-browser.desktop"
+  "${xdg_override_dir}/applications/chromium-browser.desktop" \
+  "${xdg_override_dir}/applications/im.dino.Dino.desktop"
 
 # Create polkit rules for shutdown/reboot/suspend
 install_template -m 0644 /usr/local/etc/polkit-1/rules.d/51-desktop.rules
@@ -155,7 +156,7 @@ install_template -m 0644 "${cups_conf_dir}/client.conf"
 # Configure graphics drivers.
 case $graphics_type in
   intel)
-    pkg install -y drm-${drm_kmod_version}-kmod libva-intel-media-driver
+    #pkg install -y drm-kmod libva-intel-media-driver
     sysrc -v kld_list+=i915kms
     load_kernel_module i915kms
     set_loader_conf \
@@ -175,7 +176,7 @@ install_template -m 0644 /usr/local/etc/mpv/mpv.conf
 # Create users for digikam db.
 for user in $digikam_db_users; do
   mysql_create_user "$digikam_db_host" "$user" gssapi
-  mysql_create_database "$digikam_db_host" digikam "$user"
+  mysql_create_database "$digikam_db_host" "digikam_${user}" "$user"
 done
 
 # Fix pulseaudio choppiness

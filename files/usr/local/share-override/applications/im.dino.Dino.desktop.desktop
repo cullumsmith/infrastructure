@@ -1,0 +1,16 @@
+[Desktop Entry]
+Version=1.0
+Name=Dino
+GenericName=Jabber/XMPP Client
+Keywords=chat;talk;im;message;xmpp;jabber;
+# If you don't disable portals, dino defaults to the gnome icon theme
+# and half the icons don't work.
+Exec=env GDK_DEBUG=no-portals dino %U
+Icon=im.dino.Dino
+StartupNotify=true
+Terminal=false
+Type=Application
+Categories=GTK;Network;Chat;InstantMessaging;
+X-GNOME-UsesNotifications=true
+MimeType=x-scheme-handler/xmpp;
+X-Purism-FormFactor=Workstation;Mobile;

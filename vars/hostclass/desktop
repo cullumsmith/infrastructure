@@ -34,12 +34,12 @@ chromium
 digikam
 dino
 droid-fonts-ttf
-eclipse
 elisa
 emacs-wayland
 en-aspell
 en-hunspell
 p5-Image-ExifTool
+findutils
 ffmpeg
 firefox
 fooyin
@@ -76,6 +76,7 @@ noto-emoji
 password-store
 pdftk
 pim-sieve-editor
+pinentry-qt6
 phonon-mpv
 pipewire
 plasma6-breeze-gtk

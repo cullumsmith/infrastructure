@@ -30,7 +30,7 @@ for arg in "$@"; do
       local_rev=$(git -C "$srcdir" rev-parse HEAD)
       upstream_rev=$(git -C "$srcdir" rev-parse '@{u}')
 
-      if [ "$localrev" != "$upstream_rev" ]; then
+      if [ "$local_rev" != "$upstream_rev" ]; then
         poudriere jail -u -j "$jail"
       fi
 

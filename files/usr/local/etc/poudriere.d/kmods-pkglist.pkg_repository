@@ -1,2 +1,3 @@
-graphics/drm-${drm_kmod_version}-kmod
+graphics/drm-kmod
+graphics/drm-66-kmod
 net/wifi-firmware-iwlwifi-kmod@all

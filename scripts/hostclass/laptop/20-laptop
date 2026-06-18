@@ -36,7 +36,8 @@ case ${wireless_type:-} in
     set_loader_conf \
       devmatch_blocklist="if_iwm" \
       compat.linuxkpi.iwlwifi_11n_disable="0" \
-      compat.linuxkpi.iwlwifi_disable_11ac="0"
+      compat.linuxkpi.iwlwifi_disable_11ac="0" \
+      compat.linuxkpi.iwlwifi_power_save="1"
 
     sysrc -v wlans_iwlwifi0='wlan0'
 

@@ -70,6 +70,14 @@
       "mail.uifontsize": {
         "Value": 13,
         "Status": "default"
+      },
+      "mail.openpgp.allow_external_gnupg": {
+        "Value": true,
+        "Status": "default"
+      },
+      "mail.openpgp.fetch_pubkeys_from_gnupg": {
+        "Value": true,
+        "Status": "default"
       }
     }
   }
