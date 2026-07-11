@@ -187,3 +187,28 @@ object CheckCommand "mailq_by_ssh" {
   vars.by_ssh_command = {{ get_check_command("mailq").command }}
   vars.by_ssh_arguments = {{ get_check_command("mailq").arguments }}
 }
+
+object CheckCommand "check_zpools" {
+  import "by_ssh"
+  vars.by_ssh_command = PluginDir + "/check_zpools"
+  vars.by_ssh_arguments = {
+    "-p" = {
+      value = "$zpool_name$"
+      description = "zpool name"
+      required = true
+    }
+    "-w" = {
+      value = "$zpool_capacity_warn$"
+      description = "capacity warning threshold"
+      required = true
+    }
+    "-c" = {
+      value = "$zpool_capacity_crit$"
+      description = "capacity critical threshold"
+      required = true
+    }
+  }
+  vars.zpool_name = "ALL"
+  vars.zpool_capacity_warn = 70
+  vars.zpool_capacity_crit = 80
+}

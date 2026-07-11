@@ -100,6 +100,7 @@ net-im/prosody
 net-im/prosody-modules
 net-im/py-matrix-synapse
 net-im/signal-desktop
+net-mgmt/nagios-check_zpools
 net-mgmt/icinga2
 net-mgmt/icingadb
 net-mgmt/icingaweb2

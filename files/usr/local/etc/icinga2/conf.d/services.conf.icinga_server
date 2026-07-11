@@ -10,7 +10,12 @@ apply Service "icingadb" {
 
 apply Service "ssh" {
   check_command = "ssh"
-  assign where host.vars.os in ["FreeBSD"," Linux"]
+  assign where host.vars.os in ["FreeBSD","Linux"]
+}
+
+apply Service "zpools" {
+  check_command = "check_zpools"
+  assign where ("hypervisors" in host.groups || "desktops" in host.groups) && host.vars.os == "FreeBSD"
 }
 
 apply Service "upstream-packet-loss" {

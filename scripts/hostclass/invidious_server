@@ -110,12 +110,10 @@ sysrc -v \
   invidious_enable=YES \
   invidious_env="SSL_CERT_DIR=/etc/ssl/certs" \
   nginx_enable=YES
-service invidious_companion restart
-service invidious restart
+service invidious_companion stop; sleep 0.5; service invidious_companion start; sleep 3
+service invidious stop; sleep 0.5; service invidious start
 service nginx restart
 
 # Copy invidous auto-update script.
-install_file -m 0555 \
-  /usr/local/libexec/invidious-update \
-  /usr/local/libexec/invidious-companion-update
+install_file -m 0555 /usr/local/libexec/git-update
 install_template -m 0644 /etc/cron.d/invidious

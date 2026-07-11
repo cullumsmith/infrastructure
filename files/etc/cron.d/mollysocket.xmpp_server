@@ -1,0 +1,2 @@
+MAILTO=root
+0  3 * * * root /usr/local/libexec/git-update -d mollysocket -u ${mollysocket_username} ${mollysocket_repo_dir} "env HOME=${mollysocket_home} RUSTFLAGS=-L/usr/local/lib cargo build --release"

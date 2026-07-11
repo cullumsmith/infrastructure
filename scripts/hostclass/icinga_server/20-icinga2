@@ -18,8 +18,8 @@
 : ${icinga_upstream_packet_count:='5'}
 : ${icinga_mailq_warn:='1'}
 : ${icinga_mailq_crit:='5'}
-: ${icinga_cert_days_warn:='30'}
-: ${icinga_cert_days_crit:='20'}
+: ${icinga_cert_days_warn:='29'}
+: ${icinga_cert_days_crit:='19'}
 : ${icinga_response_time_warn:='0.5'}
 : ${icinga_response_time_crit:='1.0'}
 

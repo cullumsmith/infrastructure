@@ -4,7 +4,7 @@
 # via UnifiedPush.
 
 : ${mollysocket_repo='https://github.com/mollyim/mollysocket'}
-: ${mollysocket_branch='1.6.0'}
+: ${mollysocket_branch='main'}
 : ${mollysocket_vapid_key='changeme'}
 
 mollysocket_username=mollysocket
@@ -43,12 +43,16 @@ install_directory -o "$mollysocket_username" -g "$mollysocket_username" -m 0775 
 
 # Update mollysocket git repo.
 su -m "$mollysocket_username" -c "git -C ${mollysocket_repo_dir} fetch"
-su -m "$mollysocket_username" -c "git -C ${mollysocket_repo_dir} switch --detach ${mollysocket_branch}"
+su -m "$mollysocket_username" -c "git -C ${mollysocket_repo_dir} switch ${mollysocket_branch}"
 
 # Build mollysocket.
 ( cd "$mollysocket_repo_dir"
   su -m "$mollysocket_username" -c "HOME=${mollysocket_home} RUSTFLAGS=-L/usr/local/lib cargo build --release"
 )
+
+# Update regularly
+install_file -m 0555 /usr/local/libexec/git-update
+install_template -m 0644 /etc/cron.d/mollysocket
 
 # Copy mollysocket rc.d script.
 install_file -m 0555 /usr/local/etc/rc.d/mollysocket

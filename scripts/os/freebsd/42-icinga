@@ -4,7 +4,7 @@ if [ "$BOXCONF_HOSTCLASS" = icinga_server ]; then
   return 0
 fi
 
-install_package monitoring-plugins
+install_package monitoring-plugins nagios-check_zpools
 
 add_user \
   -c 'Icinga pseudo-user' \

@@ -1,0 +1,62 @@
+#!/bin/sh
+
+set -eu -o pipefail
+
+progname='git-update'
+
+usage(){
+  echo "usage: ${progname} [-u USER] [-d DAEMON] PATH [COMMAND...]" 1>&2
+  exit 1
+}
+
+die() {
+  printf '%s: %s\n' "$progname" "$*" 1>&2
+  exit 1
+}
+
+as_user(){
+  if [ "$user" = root ]; then
+    "$@"
+  else
+    su -m "$user" -c "$*"
+  fi
+}
+
+user=root
+daemon=
+
+while getopts :u:d: opt; do
+  case $opt in
+    d) daemon=$OPTARG ;;
+    u) user=$OPTARG ;;
+    *) usage ;;
+  esac
+done
+shift $((OPTIND - 1))
+
+[ $# -ge 1 ] || usage
+[ "$(id -u)" -eq 0 ] || die 'must be superuser'
+
+repo=$1; shift
+cd "$repo"
+
+as_user git fetch > /dev/null
+
+local_rev=$(as_user git rev-parse HEAD)
+upstream_rev=$(as_user git rev-parse '@{u}')
+
+if [ "$local_rev" != "$upstream_rev" ]; then
+  echo "updating ${repo} (${local_rev} -> ${upstream_rev})"
+
+  as_user git pull --ff-only
+
+  for cmd; do
+    as_user $cmd
+  done
+
+  if [ -n "$daemon" ]; then
+    service "$daemon" stop
+    sleep 0.5
+    service "$daemon" start
+  fi
+fi
