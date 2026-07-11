@@ -62,4 +62,4 @@ install_template -m 0640 -g "$mollysocket_username" "$mollysocket_conf_file"
 
 # Enable and start mollysocket.
 sysrc -v mollysocket_enable=YES
-service mollysocket restart
+restart_service mollysocket

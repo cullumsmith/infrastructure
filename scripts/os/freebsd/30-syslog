@@ -4,4 +4,4 @@
 install_file -m 0644 /etc/syslog.conf
 
 # Restart syslogd.
-service syslogd restart
+restart_service syslogd

@@ -95,8 +95,7 @@ sysrc -v \
   saslauthd_flags='-a kerberos5' \
   saslauthd_enable=YES
 
-service saslauthd restart
-service slapd restart
+restart_service saslauthd slapd
 
 # Create directory tree.
 if is_primary_server; then

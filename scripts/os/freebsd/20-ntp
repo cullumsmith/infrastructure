@@ -12,4 +12,4 @@ sysrc -v \
   ntpd_sync_on_start=YES
 
 chown ntpd /var/db/ntp/ntpd.pid
-service ntpd restart
+restart_service ntpd

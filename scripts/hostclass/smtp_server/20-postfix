@@ -66,8 +66,7 @@ sysrc -v \
   saslauthd_enable=YES \
   postfix_enable=YES
 
-service saslauthd restart
-service postfix restart
+restart_service saslauthd postfix
 
 # Use postfix as the system MTA.
 install_directory -m 0755 /usr/local/etc/mail

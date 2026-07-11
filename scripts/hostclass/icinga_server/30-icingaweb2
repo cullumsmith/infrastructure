@@ -87,8 +87,7 @@ install_certificate_key nginx "$icingaweb_https_key"
 sysrc -v \
   nginx_enable=YES \
   php_fpm_enable=YES
-service nginx restart
-service php_fpm restart
+restart_service nginx php_fpm
 
 # Create icingaweb access role.
 ldap_add "cn=${icingaweb_access_role},${roles_basedn}" <<EOF

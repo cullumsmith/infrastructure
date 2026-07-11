@@ -89,5 +89,4 @@ install_template -m 0644 \
 sysrc -v \
   nginx_enable=YES \
   php_fpm_enable=YES
-service nginx restart
-service php_fpm restart
+restart_service nginx php_fpm

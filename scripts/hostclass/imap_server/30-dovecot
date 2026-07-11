@@ -108,7 +108,7 @@ install_certificate_key -m 0640 -o root -g "$dovecot_user" dovecot "$dovecot_tls
 
 # Enable and start dovecot and dependencies.
 sysrc -v dovecot_enable=YES
-service dovecot restart
+restart_service dovecot
 
 # Disable rspamd log rotation (we don't actually run rspamd here).
 echo '# intentionally empty' >  /usr/local/etc/newsyslog.conf.d/rspamd.newsyslog.conf

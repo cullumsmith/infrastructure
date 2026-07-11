@@ -43,7 +43,7 @@ install_template -m 0644 /etc/cron.d/freeradius
 
 # Enable and start daemons.
 sysrc -v radiusd_enable=YES
-service radiusd restart
+restart_service radiusd
 
 # Create wifi access role.
 ldap_add "cn=${wifi_access_role},${roles_basedn}" <<EOF

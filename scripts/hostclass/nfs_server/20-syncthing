@@ -48,7 +48,7 @@ install_certificate_key nginx "$syncthing_https_key"
 
 # Enable and start daemons.
 sysrc -v nginx_enable=YES
-service nginx restart
+restart_service nginx
 
 sysrc -v \
   syncthing_user_enable=YES \
@@ -59,4 +59,4 @@ for user in $syncthing_users; do
   sysrc -v "syncthing_user_${user}_port=${port}"
 done
 
-service syncthing_user restart
+restart_service syncthing_user

@@ -64,7 +64,7 @@ install_template -m 0644 \
 install_file -m 0644 /etc/newsyslog.conf.d/nginx.conf
 
 sysrc -v nginx_enable=YES
-service nginx restart
+restart_service nginx
 
 # Create and update the `latest` ports tree.
 [ -d "${poudriere_data_dir}/ports/latest" ] || poudriere ports -c -v -p latest

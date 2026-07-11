@@ -82,4 +82,4 @@ acme_install_certificate \
 
 # Enable and start asterisk.
 sysrc -v asterisk_enable=YES
-service asterisk restart
+restart_service asterisk

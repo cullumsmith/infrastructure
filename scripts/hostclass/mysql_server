@@ -59,7 +59,7 @@ install_template -m 0644 "${mysql_conf_dir}/conf.d/server.cnf"
 
 # Start mariadb.
 sysrc -v mysql_enable=YES
-service mysql-server restart
+restart_service mysql-server
 
 # Create the boxconf superuser.
 cat <<EOF | mysql --batch

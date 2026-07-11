@@ -26,4 +26,4 @@ sysrc -v \
   turnserver_enable=YES \
   turnserver_user="$coturn_user" \
   turnserver_group="$coturn_user"
-service turnserver restart
+restart_service turnserver

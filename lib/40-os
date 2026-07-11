@@ -86,3 +86,21 @@ load_kernel_module(){
       ;;
   esac
 }
+
+restart_service(){
+  case $BOXCONF_OS in
+    freebsd)
+      while [ $# -gt 0 ]; do
+        if service "$1" status > /dev/null 2>&1; then
+          service "$1" stop
+          sleep 0.5
+        fi
+        service "$1" start
+        shift
+      done
+      ;;
+    *)
+      die "restart_service unimplemented for ${BOXCONF_OS}"
+      ;;
+  esac
+}

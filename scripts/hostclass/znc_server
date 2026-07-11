@@ -61,9 +61,9 @@ sysrc -v \
   znc_enable=YES \
   nginx_enable=YES
 
-service saslauthd restart
+restart_service saslauthd
 service znc status || service znc start
-service nginx restart
+restart_service nginx
 
 # Create access role.
 ldap_add "cn=${znc_access_role},${roles_basedn}" <<EOF

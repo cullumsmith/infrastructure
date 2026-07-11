@@ -198,17 +198,45 @@ object CheckCommand "check_zpools" {
       required = true
     }
     "-w" = {
-      value = "$zpool_capacity_warn$"
-      description = "capacity warning threshold"
+      value = "$zpool_used_warn$"
+      description = "used warning threshold"
       required = true
     }
     "-c" = {
-      value = "$zpool_capacity_crit$"
-      description = "capacity critical threshold"
+      value = "$zpool_used_crit$"
+      description = "used critical threshold"
       required = true
     }
   }
   vars.zpool_name = "ALL"
-  vars.zpool_capacity_warn = 70
-  vars.zpool_capacity_crit = 80
+  vars.zpool_used_warn = 70
+  vars.zpool_used_crit = 80
+}
+
+object CheckCommand "check_zfs" {
+  command = [PluginDir + "/check_zfs"]
+  arguments = {
+    "-n" = {
+      value = "$zfs_dataset_name$"
+      description = "dataset name"
+    }
+    "-w" = {
+      value = "$zfs_used_warn$"
+      description = "used warning threshold"
+    }
+    "-c" = {
+      value = "$zfs_used_crit$"
+      description = "used critical threshold"
+    }
+  }
+  vars.zfs_name = "ALL"
+  vars.zfs_used_warn = 70
+  vars.zfs_used_crit = 80
+}
+
+object CheckCommand "check_zfs_by_ssh" {
+  import "check_zfs"
+  import "by_ssh"
+  vars.by_ssh_command = {{ get_check_command("check_zfs").command }}
+  vars.by_ssh_arguments = {{ get_check_command("check_zfs").arguments }}
 }

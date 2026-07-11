@@ -17,3 +17,5 @@ install_directory -m 0700 -o "$icinga_local_user" -g "$icinga_local_user" \
   "${icinga_home_dir}" \
   "${icinga_home_dir}/.ssh"
 install_file -m 0600 -o "$icinga_local_user" -g "$icinga_local_user" "${icinga_home_dir}/.ssh/authorized_keys"
+
+install_file -m 0555 /usr/local/libexec/nagios/check_zfs

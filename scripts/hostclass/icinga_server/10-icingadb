@@ -80,5 +80,5 @@ sysrc -v \
 
 install_directory -m 0755 -o "$icinga_local_user" -g "$icinga_local_user" /var/log/icinga2
 
-service redis restart
-service icingadb restart > /dev/null 2>&1
+restart_service redis
+restart_service icingadb > /dev/null 2>&1

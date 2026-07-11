@@ -17,7 +17,8 @@ pkg install -y \
 
 # Copy custom plugins.
 install_file -m 0555 \
-  "${icinga_plugin_dir}/check_eapol"
+  "${icinga_plugin_dir}/check_eapol" \
+  "${icinga_plugin_dir}/check_zfs" \
 
 # Generate configs for check_eapol (RADIUS auth checks)
 install_template -m 0640 -g "$icinga_local_user" "${icinga_home_dir}/eap-ttls-pap.conf"

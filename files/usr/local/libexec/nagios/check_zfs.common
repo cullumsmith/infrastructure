@@ -1,0 +1,106 @@
+#!/bin/sh
+
+PROGNAME=$(basename "$0")
+
+OK=0
+WARN=1
+CRIT=2
+UNKNOWN=3
+NL='
+'
+
+results_ok=''
+results_warn=''
+results_crit=''
+
+die(){
+  printf '%s: %s\n' "$PROGNAME" "$*" 1>&2
+  exit "$UNKNOWN"
+}
+
+usage() {
+  echo "usage: ${PROGNAME} [-w USED_WARN%] [-c USED_CRIT%] [-n REGEX]" 1>&2
+  exit "$UNKNOWN"
+}
+
+used_warn_threshold=80
+used_crit_threshold=90
+regex='.*'
+
+while getopts :n:w:c: opt; do
+  case $opt in
+    n) regex=$OPTARG ;;
+    w) used_warn_threshold=${OPTARG%%%} ;;
+    c) used_crit_threshold=${OPTARG%%%} ;;
+    *) usage ;;
+  esac
+done
+shift "$((OPTIND - 1))"
+
+if [ "$used_crit_threshold" -le "$used_warn_threshold" ]; then
+  die "WARN threshold must be smaller than CRIT threshold"
+fi
+
+if [ "$(sysctl -n security.jail.jailed)" = 1 ]; then
+  zfs_output=$(zfs list -Hp -o name,jailed,used,quota,avail | awk -v "regex=${regex}" '$1 ~ regex && $2 == "on"')
+else
+  zfs_output=$(zfs list -Hp -o name,jailed,used,quota,avail | awk -v "regex=${regex}" '$1 ~ regex')
+fi
+
+
+while read -r name _jailed used quota avail; do 
+  [ -n "$name" ] || continue
+
+  case $quota in
+    0|-)
+      utilization=$(awk -v "used=${used}" -v "avail=${avail}" 'BEGIN {printf "%.0f\n", (used * 100) / (used + avail) }')
+      ;;
+    *)
+    utilization=$(awk -v "used=${used}" -v "quota=${quota}" 'BEGIN {printf "%.0f\n", (used * 100) / quota}')
+    ;;
+  esac
+
+  line="${name}: ${utilization}%"
+
+  if [ "$utilization" -lt "$used_warn_threshold" ]; then
+    results_ok="${results_ok}${line}${NL}"
+  elif [ "$utilization" -lt "$used_crit_threshold" ]; then
+    results_warn="${results_warn}${line}${NL}"
+  else
+    results_crit="${results_crit}${line}${NL}"
+  fi
+done <<EOF
+$zfs_output
+EOF
+
+if [ -z "$results_crit" ] && [ -z "$results_warn" ] && [ -z "$results_ok" ]; then
+  die 'no filesystems matched regex'
+elif [ -z "$results_crit" ] && [ -z "$results_warn" ]; then
+  echo 'OK: all filesystems below usage threshold'
+fi
+
+if [ -n "$results_crit" ]; then
+  printf '%s' "$results_crit" | while read -r line; do
+    printf 'CRIT: %s\n' "$line"
+  done
+fi
+if [ -n "$results_warn" ]; then
+  printf '%s' "$results_warn" | while read -r line; do
+    printf 'WARN: %s\n' "$line"
+  done
+fi
+if [ -n "$results_ok" ]; then
+  printf '%s' "$results_ok" | while read -r line; do
+    printf 'OK: %s\n' "$line"
+  done
+fi
+
+if [ -n "$results_crit" ]; then
+  exit_status=$CRIT
+elif [ -n "$results_warn" ]; then
+  exit_status=$WARN
+else
+  exit_status=$OK
+fi
+
+exit "$exit_status"

@@ -33,5 +33,4 @@ sysrc -v \
   kdc_enable=YES \
   kadmind_enable=YES
 
-service kdc restart
-service kadmind restart
+restart_service kdc kadmind

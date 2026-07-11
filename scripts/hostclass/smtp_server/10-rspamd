@@ -53,7 +53,7 @@ install_directory -o "$redis_user" -m 0700 \
 sysrc -v \
   redis_enable=YES \
   redis_profiles='rspamd rspamd-bayes'
-service redis restart
+restart_service redis
 
 # Copy rspamd config files.
 install_directory -m 0755 \
@@ -113,5 +113,5 @@ sysrc -v \
 
 # The rspamd rc script seems to hold onto open descriptors, which causes
 # the parent boxconf SSH process to never close.
-service rspamd restart > /dev/null 2>&1 < /dev/null
-service nginx restart
+restart_service rspamd > /dev/null 2>&1 < /dev/null
+restart_service nginx

@@ -110,7 +110,7 @@ install_template -m 0644 /etc/cron.d/prosody
 install_template -m 0644 "${nginx_conf_dir}/nginx.conf"
 [ -f "${nginx_conf_dir}/vhosts.conf" ] || install -Cv -m 0644 /dev/null "${nginx_conf_dir}/vhosts.conf"
 sysrc -v nginx_enable=YES
-service nginx restart
+restart_service nginx
 install_file -m 0644 /etc/newsyslog.conf.d/nginx.conf
 
 # Retrieve webserver certificate via ACME.
@@ -123,12 +123,12 @@ acme_install_certificate \
 
 # Now that we have the ACME certs, add the vhosts.
 install_template -m 0644 "${nginx_conf_dir}/vhosts.conf"
-service nginx restart
+restart_service nginx
 
 # Enable and start daemons.
 sysrc -v prosody_enable=YES
-[ "${prosody_restart:-}" = false ] || service prosody restart
-service nginx restart
+[ "${prosody_restart:-}" = false ] || restart_service prosody
+restart_service nginx
 
 # Create access role.
 ldap_add "cn=${prosody_access_role},${roles_basedn}" <<EOF

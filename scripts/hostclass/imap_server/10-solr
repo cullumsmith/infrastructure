@@ -63,7 +63,7 @@ sysrc -v \
   solr_heap_size="$solr_heap_size"
 
 # Start solr.
-service solr restart
+service solr status || service solr start
 
 # Create solr collection for dovecot.
 if ! [ -d "${solr_data_dir}/dovecot" ]; then
@@ -79,6 +79,4 @@ install_file -m 0644 -o "$solr_user" -g "$solr_user" \
 rm -f "${solr_data_dir}/dovecot/conf/managed-schema.xml"
 
 # Restart solr.
-service solr stop
-sleep 1
-service solr start
+restart_service solr

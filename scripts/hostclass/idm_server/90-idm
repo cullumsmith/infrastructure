@@ -108,8 +108,7 @@ sysrc -v \
   nslcd_enable=YES \
   nscd_enable=YES
 
-service nslcd restart
-service nscd restart
+restart_service nslcd nscd
 
 # Create ldap.conf symlink.
 ln -snfs "${slapd_conf_dir}/ldap.conf" /usr/local/etc/ldap.conf

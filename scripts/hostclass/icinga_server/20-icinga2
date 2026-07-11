@@ -93,4 +93,4 @@ install_file -m 0555 /usr/local/etc/rc.d/myicinga2
 sysrc -v \
   myicinga2_enable=YES \
   icinga2_flags="-DConfiguration.Concurrency=${icinga_threads}"
-service myicinga2 restart
+restart_service myicinga2

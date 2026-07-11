@@ -24,4 +24,4 @@ done
 
 # Enable and start nsd.
 sysrc -v nsd_enable=YES
-service nsd restart
+restart_service nsd

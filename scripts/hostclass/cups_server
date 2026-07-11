@@ -29,4 +29,4 @@ install_template -o root -g "$cups_user" -m 0640 \
   "${cups_conf_dir}/cups-files.conf"
 
 sysrc -v cupsd_enable=YES
-service cupsd restart
+restart_service cupsd

@@ -39,4 +39,4 @@ install_template -m 0644 \
 
 # Stop base sshd and start the one from ports.
 service sshd stop
-service openssh restart
+restart_service openssh

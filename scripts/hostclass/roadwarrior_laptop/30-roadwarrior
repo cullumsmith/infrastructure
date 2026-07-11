@@ -7,7 +7,7 @@ install_file -m 0600 \
 
 # Configure devd for Android USB tethering.
 install_file -m 0644 /etc/devd/usb-tether.conf
-service devd restart
+restart_service devd
 
 # Configure KRB5/LDAP. But only for manual use, not for NSS/PAM.
 pkg install -y \

@@ -33,7 +33,7 @@ su -m "$unbound_user" -c "/usr/local/libexec/idm-update-unbound-blocklists ${unb
 
 # Enable and start unbound.
 sysrc -v unbound_enable=YES
-service unbound restart
+restart_service unbound
 
 # Now we are ready to use unbound as the local resolver.
 install_template -m 0644 /etc/resolv.conf

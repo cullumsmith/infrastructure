@@ -75,7 +75,7 @@ case ${laptop_type:-} in
     install_file -m 0644 /etc/devd/kde-suspend.conf
     install_file -m 0555 /usr/local/libexec/kde-suspend
 
-    service devd restart
+    restart_service devd
     ;;
 esac
 

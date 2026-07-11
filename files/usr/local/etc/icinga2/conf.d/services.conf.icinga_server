@@ -8,6 +8,11 @@ apply Service "icingadb" {
   assign where host.name == NodeName
 }
 
+apply Service "zfs" {
+  check_command = "check_zfs"
+  assign where host.name == NodeName
+}
+
 apply Service "ssh" {
   check_command = "ssh"
   assign where host.vars.os in ["FreeBSD","Linux"]
@@ -16,6 +21,11 @@ apply Service "ssh" {
 apply Service "zpools" {
   check_command = "check_zpools"
   assign where ("hypervisors" in host.groups || "desktops" in host.groups) && host.vars.os == "FreeBSD"
+}
+
+apply Service "zfs" {
+  check_command = "check_zfs_by_ssh"
+  assign where host.vars.os == "FreeBSD" && host.name != NodeName
 }
 
 apply Service "upstream-packet-loss" {

@@ -133,9 +133,7 @@ sysrc -v \
   nginx_enable=YES \
   php_fpm_enable=YES \
   ttrssd_enable=YES
-service nginx restart
-service php_fpm restart
-service ttrssd restart
+restart_service nginx php_fpm ttrssd
 
 # Create roles.
 for role in "$ttrss_access_role" "$ttrss_admin_role"; do

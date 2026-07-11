@@ -22,7 +22,7 @@ install_template -m 0644 "${pdns_conf_dir}/pdns.conf"
 
 # Enable PowerDNS and start it.
 sysrc -v pdns_enable=YES
-service pdns restart
+restart_service pdns
 
 # Create initial IDM DNS records.
 if is_primary_server; then

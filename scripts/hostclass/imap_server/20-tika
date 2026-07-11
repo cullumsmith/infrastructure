@@ -35,4 +35,4 @@ install_file -m 0644 "${tika_conf_dir}/log4j2.xml"
 
 # Enable and start tika.
 sysrc -v tika_enable=YES
-service tika restart
+restart_service tika
