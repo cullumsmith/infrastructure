@@ -19,16 +19,18 @@ die(){
 }
 
 usage() {
-  echo "usage: ${PROGNAME} [-w USED_WARN%] [-c USED_CRIT%] [-n REGEX]" 1>&2
+  echo "usage: ${PROGNAME} [-w USED_WARN%] [-c USED_CRIT%] [-i] [-n REGEX]" 1>&2
   exit "$UNKNOWN"
 }
 
 used_warn_threshold=80
 used_crit_threshold=90
+invert=
 regex='.*'
 
-while getopts :n:w:c: opt; do
+while getopts :n:w:c:i opt; do
   case $opt in
+    i) invert=true ;;
     n) regex=$OPTARG ;;
     w) used_warn_threshold=${OPTARG%%%} ;;
     c) used_crit_threshold=${OPTARG%%%} ;;
@@ -42,25 +44,18 @@ if [ "$used_crit_threshold" -le "$used_warn_threshold" ]; then
 fi
 
 if [ "$(sysctl -n security.jail.jailed)" = 1 ]; then
-  zfs_output=$(zfs list -Hp -o name,jailed,used,quota,avail | awk -v "regex=${regex}" '$1 ~ regex && $2 == "on"')
+  zfs_output=$(zfs list -Hp -o name,jailed,used,avail | awk -v "regex=${regex}" "\$1 ${invert:+!}~ regex && \$2 == \"on\"")
 else
-  zfs_output=$(zfs list -Hp -o name,jailed,used,quota,avail | awk -v "regex=${regex}" '$1 ~ regex')
+  zfs_output=$(zfs list -Hp -o name,jailed,used,avail | awk -v "regex=${regex}" "\$1 ${invert:+!}~ regex")
 fi
 
-
-while read -r name _jailed used quota avail; do 
+while read -r name _jailed used avail; do 
   [ -n "$name" ] || continue
 
-  case $quota in
-    0|-)
-      utilization=$(awk -v "used=${used}" -v "avail=${avail}" 'BEGIN {printf "%.0f\n", (used * 100) / (used + avail) }')
-      ;;
-    *)
-    utilization=$(awk -v "used=${used}" -v "quota=${quota}" 'BEGIN {printf "%.0f\n", (used * 100) / quota}')
-    ;;
-  esac
-
-  line="${name}: ${utilization}%"
+  utilization=$(awk -v "used=${used}" -v "avail=${avail}" 'BEGIN {printf "%.0f\n", (used * 100) / (used + avail) }')
+  used_si=$(zfs list -H -o used "$name")
+  avail_si=$(zfs list -H -o avail "$name")
+  line="${name}: ${utilization}% full, ${used_si} used (${avail_si} free)"
 
   if [ "$utilization" -lt "$used_warn_threshold" ]; then
     results_ok="${results_ok}${line}${NL}"
@@ -77,6 +72,10 @@ if [ -z "$results_crit" ] && [ -z "$results_warn" ] && [ -z "$results_ok" ]; the
   die 'no filesystems matched regex'
 elif [ -z "$results_crit" ] && [ -z "$results_warn" ]; then
   echo 'OK: all filesystems below usage threshold'
+elif [ -n "$results_crit" ]; then
+  echo 'CRITICAL: zfs filesystem(s) exceed usage threshold'
+else
+  echo 'WARNING: zfs filesystem(s) exceed usage threshold'
 fi
 
 if [ -n "$results_crit" ]; then

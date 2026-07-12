@@ -213,9 +213,13 @@ object CheckCommand "check_zpools" {
   vars.zpool_used_crit = 80
 }
 
-object CheckCommand "check_zfs" {
+object CheckCommand "zfs" {
   command = [PluginDir + "/check_zfs"]
   arguments = {
+    "-i" = {
+      description = "invert match"
+      set_if = "$zfs_invert$"
+    }
     "-n" = {
       value = "$zfs_dataset_name$"
       description = "dataset name"
@@ -229,14 +233,22 @@ object CheckCommand "check_zfs" {
       description = "used critical threshold"
     }
   }
+  vars.zfs_invert = false
   vars.zfs_name = "ALL"
   vars.zfs_used_warn = 70
   vars.zfs_used_crit = 80
 }
 
-object CheckCommand "check_zfs_by_ssh" {
-  import "check_zfs"
+object CheckCommand "zfs_by_ssh" {
+  import "zfs"
   import "by_ssh"
-  vars.by_ssh_command = {{ get_check_command("check_zfs").command }}
-  vars.by_ssh_arguments = {{ get_check_command("check_zfs").arguments }}
+  vars.by_ssh_command = {{ get_check_command("zfs").command }}
+  vars.by_ssh_arguments = {{ get_check_command("zfs").arguments }}
+}
+
+object CheckCommand "disk_by_ssh" {
+  import "disk"
+  import "by_ssh"
+  vars.by_ssh_command = {{ get_check_command("disk").command }}
+  vars.by_ssh_arguments = {{ get_check_command("disk").arguments }}
 }

@@ -24,6 +24,7 @@ esac
 
 # Update packages.
 pkg update -f
+pkg upgrade -y
 
 # Install default packages.
 if [ -n "${install_packages:-}" ]; then

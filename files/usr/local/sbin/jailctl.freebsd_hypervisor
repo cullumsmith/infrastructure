@@ -200,7 +200,7 @@ Options:
   zfs create -v \
     $ZFS_OPTS \
     -o mountpoint=none \
-    -o refquota="$data_quota" \
+    -o quota="$data_quota" \
     "${JAIL_DATASET}/${name}/data"
 
   # Copy timezone configuration from host.
@@ -866,7 +866,7 @@ cmd::show(){
   printf -- '------------------------- JAIL CONFIGURATION -------------------------\n'
   cat "${JAIL_HOME}/${jail}/jail.conf"
   printf -- '\n---------------------------- ZFS DATASET -----------------------------\n'
-  zfs list -o name,refquota,used,avail,mountpoint -S name \
+  zfs list -o name,quota,refquota,used,avail,mountpoint -S name \
     "${JAIL_DATASET}/${jail}/os" \
     "${JAIL_DATASET}/${jail}/data"
 }
@@ -887,7 +887,7 @@ cmd::status(){
   printf -- '---------------------------- JAIL STATUS -----------------------------\n'
   jls -j "$jail" -h jid name path osrelease host.hostname 2>/dev/null | column -t
   printf -- '\n---------------------------- ZFS DATASET -----------------------------\n'
-  zfs list -o name,refquota,used,avail,mountpoint -S name \
+  zfs list -o name,quota,refquota,used,avail,mountpoint -S name \
     "${JAIL_DATASET}/${jail}/os" \
     "${JAIL_DATASET}/${jail}/data" \
     | sed "s|^${JAIL_DATASET}/${jail}/||" \

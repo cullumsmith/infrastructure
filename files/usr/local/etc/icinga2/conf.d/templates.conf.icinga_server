@@ -19,3 +19,11 @@ template Notification "generic-notification" default {
   interval = 0
   period = "24x7"
 }
+
+template Host "jail" {
+  vars.disks["rootfs"] = {
+    disk_partitions = ["/"]
+    disk_exact_match = true
+    disk_units = "GB"
+  }
+}
