@@ -8,14 +8,9 @@ apply Service "icingadb" {
   assign where host.name == NodeName
 }
 
-apply Service "zfs" {
-  check_command = "zfs"
-  assign where host.name == NodeName
-}
-
 apply Service "ssh" {
   check_command = "ssh"
-  assign where host.vars.os in ["FreeBSD","Linux"]
+  assign where host.vars.os in ["FreeBSD", "Linux"]
 }
 
 apply Service "zpools" {
@@ -24,20 +19,21 @@ apply Service "zpools" {
 }
 
 apply Service "zfs" {
-  check_command = "zfs_by_ssh"
-  assign where host.vars.os == "FreeBSD" && host.name != NodeName
+  if (host.vars.agent == "ssh") {
+    check_command = "zfs_by_ssh"
+  } else {
+    check_command = "zfs"
+  }
+  assign where host.vars.os == "FreeBSD"
 }
 
 apply Service for (disk => config in host.vars.disks) {
-  check_command = "disk_by_ssh"
+  if (host.vars.agent == "ssh") {
+    check_command = "disk_by_ssh"
+  } else {
+    check_command = "disk"
+  }
   vars += config
-  assign where host.name != NodeName
-}
-
-apply Service for (disk => config in host.vars.disks) {
-  check_command = "disk"
-  vars += config
-  assign where host.name == NodeName
 }
 
 apply Service "upstream-packet-loss" {
@@ -49,7 +45,7 @@ apply Service "upstream-packet-loss" {
   vars.ping_wrta = ${icinga_upstream_latency_warn}
   vars.ping_crta = ${icinga_upstream_latency_crit}
   vars.ping_packets = ${icinga_upstream_packet_count}
-  assign where host.name == NodeName
+  assign where "opnsense-firewalls" in host.groups
 }
 
 apply Service "dns" {
@@ -323,6 +319,7 @@ apply Service "http" {
              || "znc-servers"       in host.groups
              || "icinga-servers"    in host.groups
              || "bitwarden-servers" in host.groups
+             || "matirx-servers" in host.groups
              || "git-servers"       in host.groups)
 }
 
@@ -365,6 +362,7 @@ apply Service "https" {
   assign where ("pkg-repositories"  in host.groups
              || "znc-servers"       in host.groups
              || "bitwarden-servers" in host.groups
+             || "matrix-servers"    in host.groups
              || "git-servers"       in host.groups)
 }
 
@@ -412,7 +410,8 @@ apply Service "https-cert" {
              || "icinga-servers"    in host.groups
              || "web-servers"       in host.groups
              || "ttrss-servers"     in host.groups
-             || "git-servers"       in host.groups)
+             || "git-servers"       in host.groups
+             || "matrix-servers"    in host.groups)
              && !host.vars.https_vhosts)
 }
 

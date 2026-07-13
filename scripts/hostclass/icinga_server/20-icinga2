@@ -76,7 +76,9 @@ install_file -m 0640 -g "$icinga_local_user" \
   "${icinga_conf_dir}/conf.d/downtimes.conf" \
   "${icinga_conf_dir}/conf.d/groups.conf" \
   "${icinga_conf_dir}/conf.d/templates.conf" \
-  "${icinga_conf_dir}/conf.d/timeperiods.conf"
+  "${icinga_conf_dir}/conf.d/timeperiods.conf" \
+  "${icinga_conf_dir}/conf.d/dependencies.conf"
+
 
 # Icinga spawns a number of threads based on the core count of the machine. On machines
 # with a large number of CPU cores, this can be undesirable (especially if run from a jail

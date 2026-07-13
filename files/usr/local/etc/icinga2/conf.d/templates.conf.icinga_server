@@ -3,6 +3,7 @@ template Host "generic-host" default {
   check_interval = 1m
   retry_interval = 30s
   check_command = "hostalive"
+  vars.agent = "ssh"
 }
 
 template Service "generic-service" default {
@@ -20,10 +21,20 @@ template Notification "generic-notification" default {
   period = "24x7"
 }
 
+template Host "freebsd" {
+  vars.os = "FreeBSD"
+}
+
 template Host "jail" {
+  import "freebsd"
   vars.disks["rootfs"] = {
     disk_partitions = ["/"]
     disk_exact_match = true
     disk_units = "GB"
   }
+}
+
+template Host "icinga-node" {
+  check_command = "dummy"
+  vars.agent = null
 }

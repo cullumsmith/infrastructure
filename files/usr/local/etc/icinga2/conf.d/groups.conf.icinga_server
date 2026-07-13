@@ -23,6 +23,11 @@ object HostGroup "imap-servers" {
   assign where regex("^imap[0-9]+", host.name)
 }
 
+object HostGroup "matrix-servers" {
+  display_name = "Matrix Servers"
+  assign where regex("^matrix[0-9]+", host.name)
+}
+
 object HostGroup "radius-servers" {
   display_name = "RADIUS Servers"
   assign where regex("^radius[0-9]+", host.name)
@@ -121,4 +126,9 @@ object HostGroup "turn-servers" {
 object HostGroup "icinga-servers" {
   display_name = "Icinga Servers"
   assign where regex("^icinga[0-9]+", host.name)
+}
+
+object HostGroup "opnsense-firewalls" {
+  display_name = "OPNsense Firewalls"
+  assign where regex("^opnsense[0-9]+", host.name)
 }

@@ -33,6 +33,7 @@ synapse_element_webroot=/usr/local/www/element
 pkg install -y \
   py${python_version}-matrix-synapse \
   py${python_version}-matrix-synapse-ldap3 \
+  py${python_version}-setuptools \
   nginx \
   element-web
 

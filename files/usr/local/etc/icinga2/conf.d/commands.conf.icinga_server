@@ -225,18 +225,18 @@ object CheckCommand "zfs" {
       description = "dataset name"
     }
     "-w" = {
-      value = "$zfs_used_warn$"
-      description = "used warning threshold"
+      value = "$zfs_free_warn$"
+      description = "%free warning threshold"
     }
     "-c" = {
-      value = "$zfs_used_crit$"
-      description = "used critical threshold"
+      value = "$zfs_free_crit$"
+      description = "%free critical threshold"
     }
   }
   vars.zfs_invert = false
   vars.zfs_name = "ALL"
-  vars.zfs_used_warn = 70
-  vars.zfs_used_crit = 80
+  vars.zfs_free_warn = 25
+  vars.zfs_free_crit = 15
 }
 
 object CheckCommand "zfs_by_ssh" {

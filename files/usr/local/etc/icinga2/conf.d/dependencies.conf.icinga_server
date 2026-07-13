@@ -1,0 +1,15 @@
+apply Dependency "no-service-checks-when-host-is-down" to Service {
+  disable_checks = true
+  disable_notifications = true
+  ignore_soft_states = false
+  assign where true
+}
+
+apply Dependency "ssh" to Service {
+  parent_service_name = "ssh"
+  disable_checks = true
+  disable_notifications = true
+  ignore_soft_states = false
+  assign where match("*ssh*", service.check_command)
+  ignore where service.name == "ssh"
+}
