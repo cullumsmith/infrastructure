@@ -252,3 +252,25 @@ object CheckCommand "disk_by_ssh" {
   vars.by_ssh_command = {{ get_check_command("disk").command }}
   vars.by_ssh_arguments = {{ get_check_command("disk").arguments }}
 }
+
+object CheckCommand "opnsense_gateways" {
+  command = [PluginDir + "/check_opnsense_gateways"]
+  arguments = {
+    "-k" = {
+      description = "API key"
+      value = "$opnsense_api_key$"
+      required = true
+    }
+    "-s" = {
+      description = "API secret"
+      value = "$opnsense_api_secret$"
+      required = true
+    }
+    "-h" = {
+      value = "$opnsense_address$"
+      description = "API hostname"
+      required = true
+    }
+  }
+  vars.opnsense_address = "$host.address$"
+}

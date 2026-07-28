@@ -48,6 +48,12 @@ apply Service "upstream-packet-loss" {
   assign where "opnsense-firewalls" in host.groups
 }
 
+apply Service "gateway-status" {
+  check_command = "opnsense_gateways"
+  display_name = "gateway status"
+  assign where "opnsense-firewalls" in host.groups
+}
+
 apply Service "dns" {
   check_command = "dns"
   vars.dns_lookup = "\$address\$"

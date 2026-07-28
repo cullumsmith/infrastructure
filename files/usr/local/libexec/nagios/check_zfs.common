@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -eu -o pipefail
+
 PROGNAME=$(basename "$0")
 
 OK=0

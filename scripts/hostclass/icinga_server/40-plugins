@@ -13,12 +13,14 @@ install_file -m 0600 -o "$icinga_local_user" -g "$icinga_local_user" "${icinga_h
 
 # Install package dependencies for custom plugins.
 pkg install -y \
-  wpa_supplicant
+  wpa_supplicant \
+  jq
 
 # Copy custom plugins.
 install_file -m 0555 \
   "${icinga_plugin_dir}/check_eapol" \
   "${icinga_plugin_dir}/check_zfs" \
+  "${icinga_plugin_dir}/check_opnsense_gateways"
 
 # Generate configs for check_eapol (RADIUS auth checks)
 install_template -m 0640 -g "$icinga_local_user" "${icinga_home_dir}/eap-ttls-pap.conf"

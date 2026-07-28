@@ -1,0 +1,94 @@
+#!/bin/sh
+
+set -eu -o pipefail
+
+PROGNAME=$(basename "$0")
+
+OK=0
+WARN=1
+CRIT=2
+UNKNOWN=3
+NL='
+'
+
+results_ok=''
+results_warn=''
+results_crit=''
+
+die(){
+  printf '%s: %s\n' "$PROGNAME" "$*" 1>&2
+  exit "$UNKNOWN"
+}
+
+usage() {
+  echo "usage: ${PROGNAME} -h HOSTNAME -k API_KEY -s API_SECRET [-p PRIMARY_GW]" 1>&2
+  exit "$UNKNOWN"
+}
+
+api_key=
+api_secret=
+primary_gw=
+hostname=
+while getopts :h:k:s:p: opt; do
+  case $opt in
+    h) hostname=$OPTARG ;;
+    k) api_key=$OPTARG ;;
+    s) api_secret=$OPTARG ;;
+    p) primary_gw=$OPTARG ;;
+    *) usage ;;
+  esac
+done
+shift "$((OPTIND - 1))"
+
+[ -n "$hostname" ] || usage
+[ -n "$api_key" ] || usage
+[ -n "$api_secret" ] || usage
+
+response=$(curl -sSfk -u "${api_key}:${api_secret}"  "https://${hostname}/api/routing/settings/searchGateway")
+
+while IFS=$'\t' read -r name status loss delay stddev; do
+  line="${name}: ${status} (loss: ${loss}, rtt: ${delay}/${stddev})"
+  if [ "$status" = Online ]; then
+    results_ok="${results_ok}${line}${NL}"
+  else
+    results_crit="${results_crit}${line}${NL}"
+  fi
+done <<EOF
+$(curl -sSfk -u "${api_key}:${api_secret}"  "https://${hostname}/api/routing/settings/searchGateway" | jq -r '.rows.[] | [.name, .status, .loss, .delay, .stddev] | @tsv')
+EOF
+
+if [ -z "$results_crit" ] && [ -z "$results_warn" ] && [ -z "$results_ok" ]; then
+  die 'no gateways configured'
+elif [ -z "$results_crit" ] && [ -z "$results_warn" ]; then
+  echo 'GW OK: all gateways online'
+elif [ -n "$results_crit" ]; then
+  echo 'GW CRITICAL: gateway(s) are unhealthy'
+else
+  echo 'GW WARNING: gateway(s) are unhealthy'
+fi
+
+if [ -n "$results_crit" ]; then
+  printf '%s' "$results_crit" | while read -r line; do
+    printf '[CRITICAL] %s\n' "$line"
+  done
+fi
+if [ -n "$results_warn" ]; then
+  printf '%s' "$results_warn" | while read -r line; do
+    printf '[WARNING] %s\n' "$line"
+  done
+fi
+if [ -n "$results_ok" ]; then
+  printf '%s' "$results_ok" | while read -r line; do
+    printf '[OK] %s\n' "$line"
+  done
+fi
+
+if [ -n "$results_crit" ]; then
+  exit_status=$CRIT
+elif [ -n "$results_warn" ]; then
+  exit_status=$WARN
+else
+  exit_status=$OK
+fi
+
+exit "$exit_status"
