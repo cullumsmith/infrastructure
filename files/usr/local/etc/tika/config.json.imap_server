@@ -1,0 +1,18 @@
+{ 
+  "server": {
+    "cors": "*",
+    "endpoints": ["tika","status"]
+  },
+  "pipes": {
+    "javaPath": "/usr/local/bin/java",
+    "forkedJvmArgs": [
+      "-Xmx${tika_heap_size}",
+      "-XX:+UseG1GC",
+      "-XX:+PerfDisableSharedMem",
+      "-XX:+ParallelRefProcEnabled",
+      "-XX:MaxGCPauseMillis=250",
+      "-XX:+AlwaysPreTouch",
+      "-Dlog4j.configurationFile=${tika_conf_dir}/log4j2.xml"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 #!/bin/sh
 
-: ${tika_version:='3.3.1'}
+: ${tika_version:='4.0.0'}
 : ${tika_uid:='787'}
 
 tika_user=tika
@@ -8,7 +8,7 @@ tika_conf_dir=/usr/local/etc/tika
 tika_install_dir=/usr/local/tika
 tika_heap_size=2g
 tika_port=9998
-tika_url="https://dlcdn.apache.org/tika/${tika_version}/tika-server-standard-${tika_version}.jar"
+tika_url="https://dlcdn.apache.org/tika/${tika_version}/tika-server-standard-${tika_version}.zip"
 
 # Add local tika user.
 add_user \
@@ -23,14 +23,15 @@ install_directory -m 0755 \
   "$tika_install_dir"     \
   "$tika_conf_dir"
 
-# Download tika jar file.
-curl -fL -o "${tika_install_dir}/tika.jar" "$tika_url"
+# Download tika distribution.
+curl -fL "$tika_url" | tar xf - -C "$tika_install_dir"
+ln -snfv "${tika_install_dir}/tika-server-standard-${tika_version}.jar" "${tika_install_dir}/tika.jar"
 
 # Copy tika rc script.
 install_file -m 0555 /usr/local/etc/rc.d/tika
 
 # Copy tika config files.
-install_template -m 0644 "${tika_conf_dir}/config.xml"
+install_template -m 0644 "${tika_conf_dir}/config.json"
 install_file -m 0644 "${tika_conf_dir}/log4j2.xml"
 
 # Enable and start tika.

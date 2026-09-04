@@ -25,6 +25,7 @@ invidious_companion_repo_dir="${invidious_home}/invidious-companion.git"
 invidious_companion_cache_dir=/var/db/invidious-companion
 invidious_https_cert="${nginx_conf_dir}/invidious.crt"
 invidious_https_key="${nginx_conf_dir}/invidious.key"
+invidious_build_env="HOME=${invidious_home} SSL_CERT_DIR=/etc/ssl/certs PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin"
 
 # Install required packages.
 pkg install -y \
@@ -82,7 +83,7 @@ su -m "$invidious_local_username" -c "git -C ${invidious_repo_dir} switch ${invi
 
 # Build invidious.
 ( cd "$invidious_repo_dir"
-  su -m "$invidious_local_username" -c "HOME=${invidious_home} SSL_CERT_DIR=/etc/ssl/certs gmake"
+  su -m "$invidious_local_username" -c "${invidious_build_env} gmake"
 )
 
 # Copy invidious configuration.

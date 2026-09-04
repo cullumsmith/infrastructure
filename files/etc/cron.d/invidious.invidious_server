@@ -1,4 +1,4 @@
 MAILTO=root
 0  3 * * * root /usr/local/libexec/git-update -d invidious_companion -u ${invidious_local_username} ${invidious_companion_repo_dir} /usr/local/libexec/invidious-companion-build
-30 3 * * * root /usr/local/libexec/git-update -d invidious -u ${invidious_local_username} ${invidious_repo_dir} "env HOME=${invidious_home} SSL_CERT_DIR=/etc/ssl/certs gmake"
+30 3 * * * root /usr/local/libexec/git-update -d invidious -u ${invidious_local_username} ${invidious_repo_dir} "env ${invidious_build_env} gmake"
 0  4 * * * root service invidious stop > /dev/null ; sleep 1 ; service invidious start > /dev/null

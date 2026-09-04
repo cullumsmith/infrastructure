@@ -2,7 +2,10 @@
 
 case $BOXCONF_HOSTCLASS in
   pkg_repository)
-    return # Do nothing.
+    pkg update -f
+    pkg bootstrap -fy
+    pkg upgrade -y
+    return
     ;;
   freebsd_hypervisor)
     ;; # Keep default FreeBSD pkg repository.
