@@ -34,7 +34,6 @@ pkg install -y \
   php${php_version}-intl \
   php${php_version}-ldap \
   php${php_version}-mbstring \
-  php${php_version}-opcache \
   php${php_version}-pcntl \
   php${php_version}-pdo \
   php${php_version}-pdo_pgsql \

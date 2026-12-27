@@ -22,7 +22,7 @@ tika_user=tika
 tika_java_home=/usr/local/openjdk21
 tika_syslog_tag=tika
 tika_jar=/usr/local/tika/tika.jar
-tika_config_file=/usr/local/etc/tika/config.xml
+tika_config_file=/usr/local/etc/tika/config.json
 tika_log4j_config_file=/usr/local/etc/tika/log4j2.xml
 
 pidfile=/var/run/tika/tika.pid

@@ -1,7 +1,7 @@
 #!/bin/sh
 
 : ${phpldapadmin_repo:='https://github.com/leenooks/phpLDAPadmin.git'}
-: ${phpldapadmin_tag:='2.3.11'}
+: ${phpldapadmin_tag:='2.3.12'}
 : ${phpldapadmin_username:='s-phpldapadmin'}
 : ${phpldapadmin_password:='changeme'}
 : ${phpldapadmin_app_key:='changeme'} # 'php artisan key:generate' from the repo
@@ -26,7 +26,6 @@ pkg install -y \
   php${php_version}-gettext \
   php${php_version}-iconv \
   php${php_version}-ldap \
-  php${php_version}-opcache \
   php${php_version}-session \
   php${php_version}-tokenizer \
   php${php_version}-xml
@@ -54,7 +53,7 @@ install_directory -o "$phpldapadmin_user" -g "$phpldapadmin_user" -m 0755 "$phpl
 
 # Update git repo.
 su -m "$phpldapadmin_user" -c "git -C ${phpldapadmin_repo_dir} fetch"
-su -m "$phpldapadmin_user" -c "git -C ${phpldapadmin_repo_dir} switch --detach ${phpldapadmin_tag}"
+su -m "$phpldapadmin_user" -c "git -C ${phpldapadmin_repo_dir} switch --force --detach ${phpldapadmin_tag}"
 
 # Install npm dependencies
 ( cd "$phpldapadmin_repo_dir"

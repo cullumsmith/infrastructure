@@ -1,12 +1,12 @@
 #!/bin/sh
 
-: ${poudriere_base_versions:='releng/15.1'}
-: ${poudriere_port_versions:='releng/15.1'}
+: ${poudriere_base_versions:='releng/15.1 releng/15.2'}
+: ${poudriere_port_versions:='releng/15.2'}
 : ${poudriere_jobs:="$nproc"}
 : ${poudriere_dataset:="${state_dataset:-zroot}"}
 : ${poudriere_make_jobs_number:='4'}
 : ${poudriere_priority_boost:='gcc* llvm* rust'}
-: ${poudriere_allow_make_jobs_packages:='ImageMagick* bitwarden-cli cargo-c *chromium* cmake cmake-core deno digikam eclipse electron* emacs* ffmpeg firefox thunderbird gcc* gnutls gtk3* icu libreoffice* llvm* mongodb* mariadb*-client mariadb*-server mysql*-client mysql*-server node* openjdk8 openjdk18 openjdk19 openjdk2* openssl pkg plasma6-plasma-workspace postgresql* plasma*-kwin qt*-webengine qt*-declarative rust webkit* wine vaultwarden'}
+: ${poudriere_allow_make_jobs_packages:='ImageMagick* bitwarden-cli cargo-c *chromium* cmake cmake-core deno digikam eclipse electron* emacs* ffmpeg firefox thunderbird gcc* gnutls gtk3* icu libreoffice* llvm* mongodb* mariadb*-client mariadb*-server mysql*-client mysql*-server node* openjdk8 openjdk18 openjdk19 openjdk2* openssl pkg plasma6-plasma-workspace postgresql* plasma*-kwin qt*-webengine qt*-declarative rust webkit* wine vaultwarden vlc'}
 : ${poudriere_ccache_size:='50.0G'}
 : ${poudriere_default_versions:="mysql=${mariadb_version}m pgsql=${postgresql_version}"}
 
@@ -139,6 +139,7 @@ for version in $poudriere_port_versions; do
   ln -snfv "${poudriere_data_dir}/data/packages/${jail}-latest"      "${poudriere_webroot}/${abi}/latest"
   ln -snfv "${poudriere_data_dir}/data/packages/${jail}-latest-idm"  "${poudriere_webroot}/${abi}/idm_latest"
 done
+
 
 # Clean stale distfiles and logs.
 poudriere distclean -v -a -p latest -y

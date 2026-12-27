@@ -111,8 +111,9 @@ sysrc -v \
   invidious_enable=YES \
   invidious_env="SSL_CERT_DIR=/etc/ssl/certs" \
   nginx_enable=YES
-service invidious_companion stop; sleep 0.5; service invidious_companion start; sleep 3
-service invidious stop; sleep 0.5; service invidious start
+restart_service invidious_companion
+sleep 3
+restart_service invidious
 restart_service nginx
 
 # Copy invidous auto-update script.

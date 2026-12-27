@@ -3,7 +3,7 @@
 [ "${acme:-}" = true ] || return 0
 
 : ${acme_email:="root@${email_domain}"}
-: ${acme_keylength:='ec-256'}
+: ${acme_keylength:='ec-384'}
 
 acme_cert_dir=/usr/local/etc/ssl/acme
 acme_standalone_port=9080

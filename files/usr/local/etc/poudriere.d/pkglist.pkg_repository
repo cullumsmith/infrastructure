@@ -3,7 +3,6 @@ archivers/php${php_version}-phar
 archivers/php${php_version}-zip
 archivers/unzip
 archivers/zip
-audio/audacity
 audio/elisa
 audio/fooyin
 audio/freedesktop-sound-theme
@@ -15,6 +14,8 @@ converters/php${php_version}-mbstring
 databases/luadbi
 databases/mariadb$(echo "${mariadb_version}" | tr -d '.')-client
 databases/mariadb$(echo "${mariadb_version}" | tr -d '.')-server
+databases/openldap26-client
+databases/openldap26-server
 databases/p5-DBD-Pg
 databases/p5-DBI
 databases/php${php_version}-pdo_pgsql
@@ -86,13 +87,13 @@ multimedia/kdemultimedia
 multimedia/libdvdcss
 multimedia/libva-intel-media-driver
 multimedia/libva-utils
-multimedia/libvdpau-va-gl
 multimedia/mpv
 multimedia/phonon-mpv
 multimedia/simplescreenrecorder
 multimedia/v4l-utils
 multimedia/v4l_compat
 multimedia/vdpauinfo
+multimedia/vlc
 multimedia/webcamd
 multimedia/wireplumber
 net-im/dino
@@ -112,9 +113,6 @@ net/asterisk22
 net/freeradius3
 net/lualdap
 net/nss-pam-ldapd-sasl
-net/onedrive
-net/openldap26-client
-net/openldap26-server
 net/p5-perl-ldap
 net/php${php_version}-ldap
 net/php${php_version}-sockets
@@ -186,7 +184,7 @@ www/fcgiwrap
 www/firefox
 www/linux-widevine-cdm
 www/nginx
-www/php${php_version}-opcache
+www/npm
 www/php${php_version}-session
 www/w3m
 x11-fonts/cantarell-fonts

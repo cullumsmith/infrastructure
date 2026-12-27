@@ -45,7 +45,6 @@ mail_dovecot-pigeonhole_SET=LDAP
 mail_dovecot_SET=SOLR LDAP
 mail_mutt_UNSET=HTML
 mail_postfix_SET=LDAP SASL SASLKRB5
-mail_rspamd_SET=HYPERSCAN
 mail_thunderbird_UNSET=PROFILE
 misc_kdeedu_UNSET=KITEN
 misc_kdeutils_UNSET=FILELIGHT KTEATIME KDF
