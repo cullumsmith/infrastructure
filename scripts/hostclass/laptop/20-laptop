@@ -12,6 +12,14 @@ sysrc -v ifconfig_ue0='DHCP'
 # Install laptop packages.
 pkg install -y networkmgr
 
+# Configure networkmgr.
+install_file -m 0600 \
+  /usr/local/etc/sudoers \
+  /usr/local/etc/sudoers.d/networkmgr
+install_file -m 0644 \
+  /usr/local/etc/xdg/plasma-workspace/shutdown/networkmgr.sh \
+  /usr/local/etc/xdg/autostart/networkmgr.desktop
+
 # Increase ZFS timeout to save battery.
 set_loader_conf vfs.zfs.txg.timeout=10
 
@@ -42,11 +50,6 @@ case ${wireless_type:-} in
     sysrc -v wlans_iwlwifi0='wlan0'
 
     pkg install "wifi-firmware-iwlwifi-kmod-${wireless_type#iwlwifi}"
-
-    # Restart wifi after resume, seems to be necessary
-    # https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=263632#c27
-    install_file -m 0555 /usr/local/etc/rc.d/iwlwifi_fix
-    sysrc -v iwlwifi_fix_enable="YES"
     ;;
 esac
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 
 : ${phpldapadmin_repo:='https://github.com/leenooks/phpLDAPadmin.git'}
-: ${phpldapadmin_tag:='2.3.12'}
+: ${phpldapadmin_tag:='2.3.13'}
 : ${phpldapadmin_username:='s-phpldapadmin'}
 : ${phpldapadmin_password:='changeme'}
 : ${phpldapadmin_app_key:='changeme'} # 'php artisan key:generate' from the repo

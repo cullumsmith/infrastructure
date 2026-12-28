@@ -96,8 +96,8 @@ install_file -m 0555 \
   /usr/local/etc/rc.d/invidious_companion
 
 # Copy TLS certificate for nginx.
-install_certificate     invidious "$invidious_https_cert"
-install_certificate_key invidious "$invidious_https_key"
+install_certificate     nginx "$invidious_https_cert"
+install_certificate_key nginx "$invidious_https_key"
 
 # Generate nginx configuration.
 install_template -m 0644 \

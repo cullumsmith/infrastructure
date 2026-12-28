@@ -1,6 +1,6 @@
 #!/bin/sh
 
-: ${poudriere_base_versions:='releng/15.1 releng/15.2'}
+: ${poudriere_base_versions:='releng/15.2'}
 : ${poudriere_port_versions:='releng/15.2'}
 : ${poudriere_jobs:="$nproc"}
 : ${poudriere_dataset:="${state_dataset:-zroot}"}

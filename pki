@@ -11,8 +11,8 @@ BOXCONF_ROOT=$(dirname "$(readlink -f "$0")")
 BOXCONF_CA_PASSWORD_FILE="${BOXCONF_ROOT}/.ca_password"
 CA_VALID_DAYS=3650
 DEFAULT_VALID_DAYS=3650
-EC_CURVE=prime256v1
-DIGEST=sha256
+EC_CURVE=secp384r1
+DIGEST=sha384
 CIPHER=aes256
 
 usage(){
@@ -80,6 +80,7 @@ _pki_sign(){
   PASS="$BOXCONF_VAULT_PASSWORD" openssl genpkey \
     -algorithm ec \
     -pkeyopt "ec_paramgen_curve:${EC_CURVE}" \
+    -pkeyopt ec_param_enc:named_curve \
     "-${CIPHER}" \
     -pass env:PASS \
     -out "${BOXCONF_CA_DIR}/${1}.key"
@@ -149,6 +150,7 @@ pki_init(){
   PASS="$BOXCONF_CA_PASSWORD" openssl genpkey \
     -algorithm ec \
     -pkeyopt "ec_paramgen_curve:${EC_CURVE}" \
+    -pkeyopt ec_param_enc:named_curve \
     "-${CIPHER}" \
     -pass env:PASS \
     -out "${BOXCONF_CA_DIR}/ca.key"

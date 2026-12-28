@@ -1,1 +1,2 @@
 %operator ALL=NOPASSWD: /usr/local/bin/networkmgr
+%operator ALL=NOPASSWD: /bin/pkill -f networkmgr
