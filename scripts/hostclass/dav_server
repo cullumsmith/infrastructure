@@ -40,7 +40,6 @@ pkg install -y \
   php${php_version}-gettext \
   php${php_version}-iconv \
   php${php_version}-ldap \
-  php${php_version}-opcache \
   php${php_version}-pdo_pgsql \
   php${php_version}-pgsql \
   php${php_version}-session \

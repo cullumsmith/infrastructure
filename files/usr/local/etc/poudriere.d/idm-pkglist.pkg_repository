@@ -1,4 +1,6 @@
 converters/php${php_version}-iconv
+databases/openldap26-client
+databases/openldap26-server
 devel/git@lite
 devel/php${php_version}-gettext
 devel/php${php_version}-tokenizer
@@ -12,8 +14,6 @@ misc/terminfo-db
 net-mgmt/monitoring-plugins
 net-mgmt/nagios-check_zpools
 net/nss-pam-ldapd-sasl
-net/openldap26-client
-net/openldap26-server
 net/p5-perl-ldap
 net/php${php_version}-ldap
 net/py-python-ldap
