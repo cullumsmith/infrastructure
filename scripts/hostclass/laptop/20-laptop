@@ -59,7 +59,7 @@ set_sysctl hw.snd.latency=7
 # Configure wireless card.
 sysrc -v \
   create_args_wlan0='wlanmode sta country US regdomain FCC' \
-  ifconfig_wlan0="WPA DHCP powersave"
+  ifconfig_wlan0="WPA DHCP"
 
 # Hardware-specific fixes.
 case ${laptop_type:-} in

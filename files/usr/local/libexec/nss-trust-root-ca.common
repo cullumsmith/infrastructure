@@ -6,8 +6,8 @@
 # This script adds our local root CA to the NSS DB, so that Chrome will trust it.
 
 cert_name="$(hostname -d) Root CA"
-cert_path=/usr/local/etc/ssl/certs/ca.crt
-nss_db_path="${HOME}/.pki/nssdb"
+cert_path=/usr/local/share/certs/trusted/ca.crt
+nss_db_path="${XDG_DATA_HOME:-${HOME}/.local/share}/pki/nssdb"
 
 mkdir -p "$nss_db_path"
 
